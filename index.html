@@ -3,152 +3,192 @@
 <html lang="en">
 <head>
 <meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Winter.exe — Christmas</title>
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Snow Drop</title>
 
 <style>
 * { box-sizing: border-box; }
 
 body {
   margin: 0;
-  min-height: 100vh;
-  background: #080d17;
-  color: #b9d5e9;
+  background: #080e19;
+  color: #c6d8e8;
   font-family: "Courier New", monospace;
-  display: grid;
-  place-items: center;
+  min-height: 100vh;
   overflow: hidden;
 }
 
 .scene {
-  position: relative;
-  width: 100%;
   min-height: 100vh;
+  width: 100%;
   display: flex;
   flex-direction: column;
   align-items: center;
   justify-content: center;
+  position: relative;
   overflow: hidden;
-  padding: 24px 10px;
+  padding: 25px 10px;
 }
 
 .sky {
   position: absolute;
   inset: 0;
   pointer-events: none;
+  overflow: hidden;
 }
 
 .snow {
   position: absolute;
   top: -20px;
-  color: #d7e9f5;
-  font-size: 12px;
-  animation: fall linear infinite;
-  opacity: .7;
+  color: #dceafa;
+  opacity: 0;
+  animation: snowfall linear infinite;
 }
 
-@keyframes fall {
-  to { transform: translateY(110vh) translateX(30px); }
+@keyframes snowfall {
+  0% {
+    transform: translate(0, 0);
+    opacity: 0;
+  }
+  10% { opacity: .8; }
+  90% { opacity: .65; }
+  100% {
+    transform: translate(35px, 110vh);
+    opacity: 0;
+  }
 }
 
-.heading {
-  position: relative;
-  z-index: 2;
-  letter-spacing: 5px;
-  font-size: 12px;
-  color: #b8cfe1;
-  margin-bottom: 28px;
-  animation: fade 2s ease forwards;
-}
-
-.terminal {
+.header {
   position: relative;
   z-index: 2;
   text-align: center;
-  min-height: 350px;
+  margin-bottom: 35px;
+  letter-spacing: 7px;
+  font-size: 15px;
+  color: #d1e2f1;
+  text-shadow: 0 0 12px #8eb9dc55;
+}
+
+.subtitle {
+  margin-top: 10px;
+  font-size: 9px;
+  letter-spacing: 3px;
+  color: #718da8;
+}
+
+.ground {
+  position: relative;
+  z-index: 2;
   display: flex;
   flex-direction: column;
   align-items: center;
+  min-height: 390px;
 }
 
-#falling-drop {
+.drop {
   position: absolute;
-  top: -100px;
-  color: #a9d9ef;
+  top: -15px;
+  left: 50%;
+  color: #a9d9f5;
+  font-size: 19px;
   opacity: 0;
-  font-size: 20px;
+  z-index: 5;
 }
 
-#falling-drop.active {
-  animation: drop 1.3s ease-in forwards;
+.drop.falling {
+  animation: dropFall 1.4s ease-in forwards;
 }
 
-@keyframes drop {
-  0% { opacity: 0; transform: translateY(0); }
+@keyframes dropFall {
+  0% {
+    opacity: 0;
+    transform: translate(-50%, -180px);
+  }
   20% { opacity: 1; }
-  100% { opacity: 0; transform: translateY(230px); }
+  85% { opacity: 1; }
+  100% {
+    opacity: 0;
+    transform: translate(-50%, 210px);
+  }
+}
+
+.star {
+  height: 28px;
+  line-height: 28px;
+  font-size: 23px;
+  color: #ffdf99;
+  text-shadow: 0 0 14px #ffcf73;
+  opacity: 0;
+}
+
+.star.land {
+  opacity: 1;
+  animation: starLand 1.3s cubic-bezier(.2,.8,.3,1);
+}
+
+@keyframes starLand {
+  from {
+    transform: translateY(-180px) rotate(-90deg);
+  }
+  to {
+    transform: translateY(0) rotate(0);
+  }
 }
 
 #tree {
-  white-space: pre;
-  text-align: center;
-  line-height: 1.12;
-  font-size: clamp(12px, 3vw, 18px);
-  color: #8fc7a6;
-  text-shadow: 0 0 9px #4c9c70;
   margin: 0;
-}
-
-#star {
-  color: #ffe4a2;
-  font-size: 19px;
-  height: 25px;
-  opacity: 0;
-  text-shadow: 0 0 12px #ffe4a2;
-}
-
-#star.active {
-  opacity: 1;
-  animation: starDrop 1.4s ease-out;
-}
-
-@keyframes starDrop {
-  from { transform: translateY(-200px) rotate(-180deg); }
-  to { transform: translateY(0) rotate(0); }
+  text-align: center;
+  font-size: clamp(12px, 3vw, 18px);
+  line-height: 1.12;
+  white-space: pre;
+  color: #78b995;
+  text-shadow: 0 0 9px #478b68;
 }
 
 .branch {
   display: block;
-  opacity: 0;
-  animation: branchIn .35s ease forwards;
+  min-height: 1.12em;
+  animation: grow .35s ease both;
 }
 
-@keyframes branchIn {
-  from { opacity: 0; transform: translateY(-5px); }
-  to { opacity: 1; transform: translateY(0); }
+@keyframes grow {
+  from {
+    opacity: 0;
+    transform: translateY(-9px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
 }
 
-.red { color: #ef9caa; }
-.gold { color: #f6d38b; }
-.blue { color: #91c8e7; }
-
-.light {
-  animation: twinkle 1.3s ease-in-out infinite alternate;
+.ornament {
+  display: inline-block;
+  animation: ornamentGlow 1.3s ease-in-out infinite alternate;
 }
 
-@keyframes twinkle {
-  to { opacity: .35; }
+.red { color: #ed9ba7; }
+.gold { color: #f5d28c; }
+.blue { color: #8fc9e7; }
+
+@keyframes ornamentGlow {
+  from { opacity: .45; }
+  to {
+    opacity: 1;
+    text-shadow: 0 0 9px currentColor;
+  }
 }
 
 #presents {
   white-space: pre;
-  color: #d9b79a;
-  font-size: clamp(11px, 2.5vw, 15px);
+  text-align: center;
+  color: #d8b69b;
+  font-size: clamp(10px, 2.6vw, 15px);
   line-height: 1.2;
   margin-top: 12px;
   opacity: 0;
-  transform: translateY(12px);
-  transition: .8s;
+  transform: translateY(15px);
+  transition: opacity 1s, transform 1s;
 }
 
 #presents.show {
@@ -156,105 +196,129 @@ body {
   transform: translateY(0);
 }
 
-#message {
-  color: #8caac4;
-  font-size: 11px;
-  letter-spacing: 4px;
-  margin-top: 30px;
-  opacity: 0;
-  transition: 2s;
-  text-align: center;
-}
-
-#message.show { opacity: 1; }
-
-button {
-  z-index: 3;
-  margin-top: 25px;
-  background: transparent;
-  color: #a9c5dc;
-  border: 1px solid #526c82;
-  padding: 9px 20px;
-  font-family: inherit;
-  letter-spacing: 2px;
+.footer {
+  position: relative;
+  z-index: 2;
+  margin-top: 28px;
   font-size: 10px;
+  letter-spacing: 4px;
+  color: #8ba9c3;
+  opacity: 0;
+  transition: opacity 2s;
 }
 
-button:active {
-  background: #263c50;
+.footer.show { opacity: 1; }
+
+.restart {
+  position: relative;
+  z-index: 5;
+  margin-top: 24px;
+  background: transparent;
+  border: 1px solid #49657d;
+  color: #b4cde2;
+  padding: 9px 19px;
+  font: 11px "Courier New", monospace;
+  letter-spacing: 2px;
+  cursor: pointer;
 }
 
-@keyframes fade {
-  from { opacity: 0; }
-  to { opacity: 1; }
+.restart:hover {
+  background: #16283b;
+  border-color: #9bc6e6;
+}
+
+@media(max-height: 650px) {
+  .header { margin-bottom: 12px; }
+  .ground { transform: scale(.82); }
+  .footer { margin-top: 5px; }
+  .restart { margin-top: 10px; }
 }
 </style>
 </head>
 
 <body>
+
 <div class="scene">
 
   <div class="sky" id="sky"></div>
 
-  <div class="heading">- WINTER.EXE -</div>
+  <header class="header">
+    SNOW DROP
+    <div class="subtitle">- A LITTLE WINTER MAGIC -</div>
+  </header>
 
-  <div id="falling-drop">*</div>
+  <div class="ground">
 
-  <div class="terminal">
-    <div id="star">^</div>
+    <div class="drop" id="drop">.</div>
+
+    <div class="star" id="star">*</div>
+
     <pre id="tree"></pre>
+
     <pre id="presents"></pre>
+
   </div>
 
-  <div id="message">MERRY CHRISTMAS</div>
+  <div class="footer" id="footer">
+    MERRY CHRISTMAS
+  </div>
 
-  <button onclick="start()">[ RESTART ]</button>
+  <button class="restart" id="restart">[ RESTART ]</button>
+
 </div>
 
 <script>
-const tree = document.getElementById("tree");
-const star = document.getElementById("star");
-const drop = document.getElementById("falling-drop");
-const presents = document.getElementById("presents");
-const message = document.getElementById("message");
+const $ = id => document.getElementById(id);
+
+const tree = $("tree");
+const star = $("star");
+const drop = $("drop");
+const presents = $("presents");
+const footer = $("footer");
 
 let timers = [];
+let generation = 0;
+let ornamentCount = 0;
 
-function later(fn, ms) {
-  timers.push(setTimeout(fn, ms));
+function wait(ms) {
+  return new Promise(resolve => {
+    const timer = setTimeout(resolve, ms);
+    timers.push(timer);
+  });
 }
 
-// Snowfall
-function snowfall() {
-  const sky = document.getElementById("sky");
+// Continuous ASCII snowfall
+function createSnow() {
+  const sky = $("sky");
 
   for (let i = 0; i < 65; i++) {
     const flake = document.createElement("span");
     flake.className = "snow";
-    flake.textContent = [".", "*", "+", "'"][i % 4];
+
+    const symbols = [".", "*", "+", "'", "`"];
+    flake.textContent = symbols[
+      Math.floor(Math.random() * symbols.length)
+    ];
 
     flake.style.left = Math.random() * 100 + "%";
-    flake.style.animationDuration =
-      (5 + Math.random() * 9) + "s";
-    flake.style.animationDelay =
-      (-Math.random() * 12) + "s";
-    flake.style.fontSize =
-      (8 + Math.random() * 7) + "px";
+    flake.style.fontSize = (8 + Math.random() * 9) + "px";
+    flake.style.animationDuration = (6 + Math.random() * 9) + "s";
+    flake.style.animationDelay = (-Math.random() * 15) + "s";
 
     sky.appendChild(flake);
   }
 }
 
-// Tree geometry
+// Construct the tree using ASCII characters
+const HEIGHT = 13;
 const branches = [];
 
-for (let i = 0; i < 13; i++) {
-  const spaces = 13 - i;
-  const width = i * 2 + 1;
+for (let i = 0; i < HEIGHT; i++) {
+  const spaces = HEIGHT - i - 1;
+  const inside = "*".repeat(i * 2);
 
   branches.push(
-    " ".repeat(spaces) +
-    "/" + "*".repeat(width - 2) + "\\"
+    " ".repeat(spaces) + "/" + inside + "\\"
   );
 }
 
@@ -264,106 +328,165 @@ const trunk = [
   "           _|||_"
 ];
 
-// Decoration map
+// Decoration positions
 const ornaments = [
-  [2, 13, "o", "gold"],
-  [3, 10, "@", "red"],
-  [4, 15, "o", "blue"],
-  [5, 12, "@", "gold"],
-  [6, 8, "o", "red"],
-  [7, 17, "@", "blue"],
-  [8, 11, "o", "gold"],
-  [9, 7, "@", "red"],
-  [10, 16, "o", "blue"],
-  [11, 12, "@", "gold"]
+  {r:2, c:12, char:"o", color:"gold"},
+  {r:3, c:9, char:"@", color:"red"},
+  {r:4, c:15, char:"o", color:"blue"},
+  {r:5, c:11, char:"@", color:"gold"},
+  {r:6, c:7, char:"o", color:"red"},
+  {r:7, c:17, char:"@", color:"blue"},
+  {r:8, c:10, char:"o", color:"gold"},
+  {r:9, c:5, char:"@", color:"red"},
+  {r:10, c:16, char:"o", color:"blue"},
+  {r:11, c:11, char:"@", color:"gold"}
 ];
 
-function makeDecoratedTree() {
-  const lines = branches.map(line => line.split(""));
+function renderBranch(index) {
+  const line = branches[index];
+  const row = document.createElement("span");
+  row.className = "branch";
+  row.textContent = line;
+  row.dataset.row = index;
+  tree.appendChild(row);
+  return row;
+}
 
-  ornaments.forEach(([r, c, char]) => {
-    if (lines[r] && c < lines[r].length - 1) {
-      lines[r][c] = char;
+// Add one ornament without rebuilding the tree
+function addOrnament(item) {
+  const row = tree.querySelector(
+    `[data-row="${item.r}"]`
+  );
+
+  if (!row) return;
+
+  const original = branches[item.r];
+  const chars = original.split("");
+
+  chars[item.c] = item.char;
+
+  const fragment = document.createDocumentFragment();
+
+  chars.forEach((char, index) => {
+    const decoration = ornaments.find(
+      o => o.r === item.r && o.c === index
+    );
+
+    if (decoration && ornamentCount >=
+      ornaments.indexOf(decoration) + 1) {
+
+      const span = document.createElement("span");
+      span.className = "ornament " + decoration.color;
+      span.textContent = decoration.char;
+      fragment.appendChild(span);
+
+    } else {
+      fragment.appendChild(
+        document.createTextNode(char)
+      );
     }
   });
 
-  return lines.map((line, index) => {
-    let content = line.join("");
-
-    content = content.replace(
-      /[o@]/g,
-      match => {
-        const color = match === "o" ? "gold" : "red";
-        return `<span class="${color} light">${match}</span>`;
-      }
-    );
-
-    return `<span class="branch" style="animation-delay:${index * .09}s">${content}</span>`;
-  }).join("\n") + "\n" + trunk.join("\n");
+  row.replaceChildren(fragment);
 }
 
-function growTree(index = 0) {
-  if (index >= branches.length) {
-    tree.innerHTML += "\n" + trunk.join("\n");
-    later(() => {
-      star.classList.add("active");
-      later(decorate, 1500);
-    }, 500);
-    return;
-  }
-
-  const line = document.createElement("span");
-  line.className = "branch";
-  line.textContent = branches[index];
-
-  tree.appendChild(line);
-  tree.appendChild(document.createTextNode("\n"));
-
-  later(() => growTree(index + 1), 180);
-}
-
-function decorate() {
-  tree.innerHTML = makeDecoratedTree();
-  later(showPresents, 1700);
-}
-
-function showPresents() {
+// Build presents
+function buildPresents() {
   presents.textContent =
-`      .----------.    .----------.
-      |    ||    |    |   /\\     |
-      |----++----|    |  /  \\    |
-      |    ||    |    | /____\\   |
-      '----------'    '----------'`;
+`     .--------.       .--------.
+     |   ||   |       |   ||   |
+     |---++---|       |---++---|
+     |   ||   |       |   ||   |
+     '--------'       '--------'`;
 
   presents.classList.add("show");
-
-  later(() => message.classList.add("show"), 1000);
 }
 
+// Main animation
+async function play(myGeneration) {
+  const valid = () => myGeneration === generation;
+
+  // Stage 1: Falling drop
+  drop.classList.remove("falling");
+  void drop.offsetWidth;
+  drop.classList.add("falling");
+
+  await wait(1500);
+  if (!valid()) return;
+
+  // Stage 2: Tree grows
+  for (let i = 0; i < branches.length; i++) {
+    if (!valid()) return;
+
+    renderBranch(i);
+    await wait(190);
+  }
+
+  // Add trunk
+  const trunkElement = document.createElement("span");
+  trunkElement.className = "branch";
+  trunkElement.textContent = "\n" + trunk.join("\n");
+  tree.appendChild(trunkElement);
+
+  await wait(500);
+  if (!valid()) return;
+
+  // Stage 3: Star lands
+  star.classList.remove("land");
+  void star.offsetWidth;
+  star.classList.add("land");
+
+  await wait(1450);
+  if (!valid()) return;
+
+  // Stage 4: Decorations appear individually
+  for (let i = 0; i < ornaments.length; i++) {
+    if (!valid()) return;
+
+    ornamentCount = i + 1;
+    addOrnament(ornaments[i]);
+
+    await wait(350);
+  }
+
+  // Stage 5: Presents appear
+  await wait(500);
+  if (!valid()) return;
+
+  buildPresents();
+
+  await wait(1100);
+  if (!valid()) return;
+
+  // Final message
+  footer.classList.add("show");
+}
+
+// Restart safely
 function start() {
+  generation++;
+  const current = generation;
+
   timers.forEach(clearTimeout);
   timers = [];
 
-  tree.innerHTML = "";
-  star.classList.remove("active");
+  tree.replaceChildren();
+  star.classList.remove("land");
+  drop.classList.remove("falling");
   presents.classList.remove("show");
-  message.classList.remove("show");
-
   presents.textContent = "";
-  drop.classList.remove("active");
+  footer.classList.remove("show");
 
-  void drop.offsetWidth;
-  drop.classList.add("active");
+  ornamentCount = 0;
 
-  later(() => {
-    drop.classList.remove("active");
-    growTree();
-  }, 1400);
+  play(current);
 }
 
-snowfall();
+createSnow();
 start();
+
+$("restart").addEventListener("click", start);
 </script>
+
 </body>
-  </html>
-  
+</html>
