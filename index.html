@@ -1,0 +1,369 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Winter.exe — Christmas</title>
+
+<style>
+* { box-sizing: border-box; }
+
+body {
+  margin: 0;
+  min-height: 100vh;
+  background: #080d17;
+  color: #b9d5e9;
+  font-family: "Courier New", monospace;
+  display: grid;
+  place-items: center;
+  overflow: hidden;
+}
+
+.scene {
+  position: relative;
+  width: 100%;
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  overflow: hidden;
+  padding: 24px 10px;
+}
+
+.sky {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+}
+
+.snow {
+  position: absolute;
+  top: -20px;
+  color: #d7e9f5;
+  font-size: 12px;
+  animation: fall linear infinite;
+  opacity: .7;
+}
+
+@keyframes fall {
+  to { transform: translateY(110vh) translateX(30px); }
+}
+
+.heading {
+  position: relative;
+  z-index: 2;
+  letter-spacing: 5px;
+  font-size: 12px;
+  color: #b8cfe1;
+  margin-bottom: 28px;
+  animation: fade 2s ease forwards;
+}
+
+.terminal {
+  position: relative;
+  z-index: 2;
+  text-align: center;
+  min-height: 350px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+}
+
+#falling-drop {
+  position: absolute;
+  top: -100px;
+  color: #a9d9ef;
+  opacity: 0;
+  font-size: 20px;
+}
+
+#falling-drop.active {
+  animation: drop 1.3s ease-in forwards;
+}
+
+@keyframes drop {
+  0% { opacity: 0; transform: translateY(0); }
+  20% { opacity: 1; }
+  100% { opacity: 0; transform: translateY(230px); }
+}
+
+#tree {
+  white-space: pre;
+  text-align: center;
+  line-height: 1.12;
+  font-size: clamp(12px, 3vw, 18px);
+  color: #8fc7a6;
+  text-shadow: 0 0 9px #4c9c70;
+  margin: 0;
+}
+
+#star {
+  color: #ffe4a2;
+  font-size: 19px;
+  height: 25px;
+  opacity: 0;
+  text-shadow: 0 0 12px #ffe4a2;
+}
+
+#star.active {
+  opacity: 1;
+  animation: starDrop 1.4s ease-out;
+}
+
+@keyframes starDrop {
+  from { transform: translateY(-200px) rotate(-180deg); }
+  to { transform: translateY(0) rotate(0); }
+}
+
+.branch {
+  display: block;
+  opacity: 0;
+  animation: branchIn .35s ease forwards;
+}
+
+@keyframes branchIn {
+  from { opacity: 0; transform: translateY(-5px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+.red { color: #ef9caa; }
+.gold { color: #f6d38b; }
+.blue { color: #91c8e7; }
+
+.light {
+  animation: twinkle 1.3s ease-in-out infinite alternate;
+}
+
+@keyframes twinkle {
+  to { opacity: .35; }
+}
+
+#presents {
+  white-space: pre;
+  color: #d9b79a;
+  font-size: clamp(11px, 2.5vw, 15px);
+  line-height: 1.2;
+  margin-top: 12px;
+  opacity: 0;
+  transform: translateY(12px);
+  transition: .8s;
+}
+
+#presents.show {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+#message {
+  color: #8caac4;
+  font-size: 11px;
+  letter-spacing: 4px;
+  margin-top: 30px;
+  opacity: 0;
+  transition: 2s;
+  text-align: center;
+}
+
+#message.show { opacity: 1; }
+
+button {
+  z-index: 3;
+  margin-top: 25px;
+  background: transparent;
+  color: #a9c5dc;
+  border: 1px solid #526c82;
+  padding: 9px 20px;
+  font-family: inherit;
+  letter-spacing: 2px;
+  font-size: 10px;
+}
+
+button:active {
+  background: #263c50;
+}
+
+@keyframes fade {
+  from { opacity: 0; }
+  to { opacity: 1; }
+}
+</style>
+</head>
+
+<body>
+<div class="scene">
+
+  <div class="sky" id="sky"></div>
+
+  <div class="heading">- WINTER.EXE -</div>
+
+  <div id="falling-drop">*</div>
+
+  <div class="terminal">
+    <div id="star">^</div>
+    <pre id="tree"></pre>
+    <pre id="presents"></pre>
+  </div>
+
+  <div id="message">MERRY CHRISTMAS</div>
+
+  <button onclick="start()">[ RESTART ]</button>
+</div>
+
+<script>
+const tree = document.getElementById("tree");
+const star = document.getElementById("star");
+const drop = document.getElementById("falling-drop");
+const presents = document.getElementById("presents");
+const message = document.getElementById("message");
+
+let timers = [];
+
+function later(fn, ms) {
+  timers.push(setTimeout(fn, ms));
+}
+
+// Snowfall
+function snowfall() {
+  const sky = document.getElementById("sky");
+
+  for (let i = 0; i < 65; i++) {
+    const flake = document.createElement("span");
+    flake.className = "snow";
+    flake.textContent = [".", "*", "+", "'"][i % 4];
+
+    flake.style.left = Math.random() * 100 + "%";
+    flake.style.animationDuration =
+      (5 + Math.random() * 9) + "s";
+    flake.style.animationDelay =
+      (-Math.random() * 12) + "s";
+    flake.style.fontSize =
+      (8 + Math.random() * 7) + "px";
+
+    sky.appendChild(flake);
+  }
+}
+
+// Tree geometry
+const branches = [];
+
+for (let i = 0; i < 13; i++) {
+  const spaces = 13 - i;
+  const width = i * 2 + 1;
+
+  branches.push(
+    " ".repeat(spaces) +
+    "/" + "*".repeat(width - 2) + "\\"
+  );
+}
+
+const trunk = [
+  "            |||",
+  "            |||",
+  "           _|||_"
+];
+
+// Decoration map
+const ornaments = [
+  [2, 13, "o", "gold"],
+  [3, 10, "@", "red"],
+  [4, 15, "o", "blue"],
+  [5, 12, "@", "gold"],
+  [6, 8, "o", "red"],
+  [7, 17, "@", "blue"],
+  [8, 11, "o", "gold"],
+  [9, 7, "@", "red"],
+  [10, 16, "o", "blue"],
+  [11, 12, "@", "gold"]
+];
+
+function makeDecoratedTree() {
+  const lines = branches.map(line => line.split(""));
+
+  ornaments.forEach(([r, c, char]) => {
+    if (lines[r] && c < lines[r].length - 1) {
+      lines[r][c] = char;
+    }
+  });
+
+  return lines.map((line, index) => {
+    let content = line.join("");
+
+    content = content.replace(
+      /[o@]/g,
+      match => {
+        const color = match === "o" ? "gold" : "red";
+        return `<span class="${color} light">${match}</span>`;
+      }
+    );
+
+    return `<span class="branch" style="animation-delay:${index * .09}s">${content}</span>`;
+  }).join("\n") + "\n" + trunk.join("\n");
+}
+
+function growTree(index = 0) {
+  if (index >= branches.length) {
+    tree.innerHTML += "\n" + trunk.join("\n");
+    later(() => {
+      star.classList.add("active");
+      later(decorate, 1500);
+    }, 500);
+    return;
+  }
+
+  const line = document.createElement("span");
+  line.className = "branch";
+  line.textContent = branches[index];
+
+  tree.appendChild(line);
+  tree.appendChild(document.createTextNode("\n"));
+
+  later(() => growTree(index + 1), 180);
+}
+
+function decorate() {
+  tree.innerHTML = makeDecoratedTree();
+  later(showPresents, 1700);
+}
+
+function showPresents() {
+  presents.textContent =
+`      .----------.    .----------.
+      |    ||    |    |   /\\     |
+      |----++----|    |  /  \\    |
+      |    ||    |    | /____\\   |
+      '----------'    '----------'`;
+
+  presents.classList.add("show");
+
+  later(() => message.classList.add("show"), 1000);
+}
+
+function start() {
+  timers.forEach(clearTimeout);
+  timers = [];
+
+  tree.innerHTML = "";
+  star.classList.remove("active");
+  presents.classList.remove("show");
+  message.classList.remove("show");
+
+  presents.textContent = "";
+  drop.classList.remove("active");
+
+  void drop.offsetWidth;
+  drop.classList.add("active");
+
+  later(() => {
+    drop.classList.remove("active");
+    growTree();
+  }, 1400);
+}
+
+snowfall();
+start();
+</script>
+</body>
+  </html>
+  
